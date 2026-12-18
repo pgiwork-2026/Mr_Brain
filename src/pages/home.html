@@ -1,0 +1,141 @@
+<div class="container mr-home-shell px-3 pt-3 pb-4">
+  <!-- Top Header: Small Mr.Brain logo on left, Child's avatar & greeting on right -->
+  <header class="d-flex align-items-center justify-content-between gap-2 py-1 mb-3">
+    <a href="#home" aria-label="Mr.Brain Home" class="d-inline-flex align-items-center text-decoration-none flex-shrink-0">
+      <img
+        id="home-logo-img"
+        src=""
+        alt="Mr.Brain logo"
+        width="48"
+        height="48"
+        class="rounded-control object-fit-contain"
+      />
+    </a>
+
+    <a href="#profile" class="d-flex align-items-center gap-2 min-w-0 text-decoration-none">
+      <div class="text-end min-w-0">
+        <p id="home-greeting" class="font-headline fw-bold text-primary mb-0 lh-sm text-truncate">Hi, Explorer!</p>
+        <p class="small text-on-surface-variant mb-0" style="font-size: 12px;">Ready to be smart today?</p>
+      </div>
+      <img
+        id="home-avatar-img"
+        src=""
+        alt="Player avatar"
+        class="mr-home-avatar rounded-circle flex-shrink-0 shadow-sm"
+      />
+    </a>
+  </header>
+
+  <div id="guard-notice" class="alert alert-warning d-none rounded-card border-2 mb-3" role="status"></div>
+
+  <!-- Hero Purple Gradient Card with Brain Mascot & Big Yellow Start Quiz Button -->
+  <section class="mb-3">
+    <article class="card mr-hero-card border-0 rounded-card shadow-lg">
+      <div class="card-body p-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-8 d-flex flex-column gap-2">
+            <span class="badge rounded-pill bg-light text-primary align-self-start d-inline-flex align-items-center gap-1 px-2 py-1 fw-semibold">
+              <span class="material-symbols-outlined filled text-warning" style="font-size: 15px;" aria-hidden="true">auto_awesome</span>
+              <span>Daily Brain Boost</span>
+            </span>
+            <h1 class="font-headline fw-bold text-white mb-0" style="font-size: 24px; line-height: 30px;">
+              Play &amp; Win Gold Stars!
+            </h1>
+            <p class="small mb-1" style="color: #F4D9FF;">10 quick questions made just for you.</p>
+            <div class="pt-1">
+              <button
+                id="home-start-quiz-btn"
+                type="button"
+                class="btn btn-warning fw-semibold rounded-control mr-touch-target d-inline-flex align-items-center gap-1 px-3 shadow"
+              >
+                <span class="material-symbols-outlined filled" aria-hidden="true">play_arrow</span>
+                <span>Start Quiz</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-4 d-flex justify-content-center">
+            <div class="mr-hero-mascot-wrap rounded-card p-1 shadow-sm d-flex align-items-center justify-content-center">
+              <img id="home-hero-mascot-img" src="" alt="Mr.Brain mascot" class="w-100 h-100 object-fit-contain" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Continue Your Last Quiz Row (shown ONLY if an unfinished quiz is saved locally) -->
+  <section id="continue-quiz-section" class="mb-3 d-none">
+    <a
+      id="continue-quiz-link"
+      href="#quiz"
+      class="card rounded-card border-2 border-outline-variant shadow-sm text-decoration-none p-3 d-flex flex-row align-items-center justify-content-between gap-3"
+    >
+      <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+        <span class="mr-continue-icon bg-secondary-container d-inline-flex align-items-center justify-content-center flex-shrink-0">
+          <span class="material-symbols-outlined filled" style="font-size: 22px;" aria-hidden="true">rocket_launch</span>
+        </span>
+        <div class="min-w-0 flex-grow-1">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+            <span class="fw-semibold small text-body text-truncate">Continue your last quiz</span>
+            <span id="continue-quiz-count" class="fw-semibold small text-primary font-monospace">0/10</span>
+          </div>
+          <div
+            id="continue-quiz-progressbar"
+            class="progress"
+            style="height: 12px;"
+            role="progressbar"
+            aria-label="Last quiz progress"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div id="continue-quiz-progress-fill" class="progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+      <span class="mr-continue-chevron rounded-circle bg-primary-container d-inline-flex align-items-center justify-content-center flex-shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- Quiz Categories: 2-Column Grid of Colourful Rounded Bootstrap Cards -->
+  <section class="mb-3 pt-1">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <h2 class="font-headline fw-bold mb-0" style="font-size: 24px; line-height: 30px;">Quiz Categories</h2>
+      <span id="home-topics-count" class="small fw-semibold text-primary">6 Topics</span>
+    </div>
+
+    <div id="home-categories-grid" class="row g-3 align-items-stretch">
+      <!-- Populated dynamically from Firestore `categories` -->
+    </div>
+  </section>
+
+  <!-- Latest Score Card -->
+  <section>
+    <article class="card rounded-card border border-outline-variant shadow-sm">
+      <div class="card-body p-4 d-flex align-items-center justify-content-between gap-3">
+        <div>
+          <span class="small fw-semibold text-on-surface-variant d-block mb-1">Latest Score</span>
+          <h3 id="latest-score-value" class="font-headline fw-bold text-primary mb-1" style="font-size: 24px; line-height: 30px;">
+            --/10
+          </h3>
+          <p id="latest-score-subtitle" class="small text-on-surface-variant mb-0">
+            No quizzes yet • Pick a topic to start!
+          </p>
+        </div>
+
+        <div
+          id="latest-score-stars"
+          class="bg-accent-container border border-warning rounded-card px-3 py-2 d-flex align-items-center gap-1 flex-shrink-0"
+          aria-label="0 gold stars earned"
+        >
+          <span class="material-symbols-outlined mr-star-empty" style="font-size: 22px;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined mr-star-empty" style="font-size: 22px;" aria-hidden="true">star</span>
+          <span class="material-symbols-outlined mr-star-empty" style="font-size: 22px;" aria-hidden="true">star</span>
+        </div>
+      </div>
+    </article>
+  </section>
+</div>

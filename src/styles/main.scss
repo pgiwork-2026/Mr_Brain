@@ -1,0 +1,864 @@
+// Mr.Brain — Main Stylesheet
+// Loads Bootstrap 5 with custom SCSS overrides plus Stitch design styles.
+
+@import './theme';
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+  --mr-pink: #{$brand-pink};
+  --mr-sky-blue: #{$brand-sky-blue};
+  --mr-purple: #{$brand-purple};
+  --mr-yellow: #{$brand-yellow};
+  --mr-green: #{$brand-green};
+  --mr-red: #{$brand-red};
+  --mr-background: #{$brand-background};
+  --mr-surface: #{$brand-surface-lowest};
+  --mr-surface-low: #{$brand-surface-low};
+  --mr-on-surface: #{$brand-on-surface};
+  --mr-on-surface-variant: #{$brand-on-surface-variant};
+  --mr-outline: #{$brand-outline};
+  --mr-outline-variant: #{$brand-outline-variant};
+  --mr-primary-container: #{$brand-primary-container};
+  --mr-on-primary-container: #{$brand-on-primary-container};
+  --mr-error-container: #{$brand-error-container};
+  --mr-on-error-container: #{$brand-on-error-container};
+  --mr-radius-card: 20px;
+}
+
+body {
+  background-color: var(--mr-background);
+  color: var(--mr-on-surface);
+  font-family: $font-family-sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display,
+.font-headline {
+  font-family: $headings-font-family;
+}
+
+.font-mono-code {
+  font-family: $font-family-monospace;
+}
+
+.rounded-card {
+  border-radius: var(--mr-radius-card) !important;
+}
+
+.rounded-control {
+  border-radius: 16px !important;
+}
+
+.text-on-surface-variant {
+  color: var(--mr-on-surface-variant) !important;
+}
+
+.border-outline-variant {
+  border-color: var(--mr-outline-variant) !important;
+}
+
+.mr-touch-target {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+// Consistent Material Symbols Outlined alignment (matches Stitch screens)
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+// Stitch tinted container surfaces for Bootstrap cards & badges
+.bg-primary-container {
+  background-color: $brand-primary-container !important;
+  color: $brand-on-primary-container !important;
+}
+
+.bg-secondary-container {
+  background-color: $brand-secondary-container !important;
+  color: $brand-on-secondary-container !important;
+}
+
+.bg-tertiary-container {
+  background-color: $brand-tertiary-container !important;
+  color: $brand-on-tertiary-container !important;
+}
+
+.bg-accent-container {
+  background-color: $brand-accent-container !important;
+  color: $brand-on-accent-container !important;
+}
+
+.bg-success-container {
+  background-color: $brand-success-container !important;
+  color: $brand-on-success-container !important;
+}
+
+.bg-error-container {
+  background-color: $brand-error-container !important;
+  color: $brand-on-error-container !important;
+}
+
+// ============================================================================
+// 0. Splash Screen (from /design/splash_screen/code.html)
+// ============================================================================
+@keyframes mrFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mrSplashProgress {
+  0% {
+    width: 18%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.mr-splash-float {
+  animation: mrFloatSlow 3.6s ease-in-out infinite;
+}
+
+.mr-splash-tagline {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.25px;
+  font-weight: 800;
+
+  @media (min-width: 768px) {
+    font-size: 40px;
+    line-height: 46px;
+    letter-spacing: -0.5px;
+  }
+}
+
+.mr-splash-logo {
+  width: 224px;
+  height: 224px;
+  object-fit: contain;
+
+  @media (min-width: 576px) {
+    width: 256px;
+    height: 256px;
+  }
+}
+
+.mr-splash-progress-wrap {
+  width: 224px;
+  height: 16px;
+  padding: 3px;
+  background-color: $brand-primary-container;
+  border: 1px solid $brand-outline-variant;
+  border-radius: 9999px;
+
+  .progress {
+    height: 100%;
+    background-color: transparent;
+    border-radius: 9999px;
+  }
+
+  .progress-bar {
+    width: 68%;
+    background-color: $brand-purple;
+    border-radius: 9999px;
+    animation: mrSplashProgress 2s ease-out forwards;
+  }
+}
+
+.mr-splash-progress-tip {
+  width: 24px;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: $brand-yellow;
+}
+
+.mr-letter-a {
+  transform: rotate(-12deg);
+  opacity: 0.8;
+}
+
+.mr-letter-b-top {
+  transform: rotate(12deg);
+  opacity: 0.8;
+}
+
+.mr-letter-c {
+  transform: rotate(12deg);
+  opacity: 0.85;
+}
+
+.mr-letter-b-bottom {
+  transform: rotate(-12deg);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-splash-float,
+  .mr-splash-progress-wrap .progress-bar {
+    animation: none;
+  }
+}
+
+// ============================================================================
+// 1. Public BottomNav (Fixed bottom bar, 4 items, purple active + yellow pill)
+// ============================================================================
+.mr-public-main {
+  min-height: 100vh;
+  padding-bottom: calc(6.25rem + env(safe-area-inset-bottom));
+}
+
+.mr-bottom-nav {
+  background-color: var(--mr-surface);
+  border-top: 2px solid var(--mr-outline-variant);
+  box-shadow: 0 -6px 20px rgba(30, 24, 47, 0.08);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  z-index: 1030;
+}
+
+.mr-bottom-nav__inner {
+  max-width: 448px;
+}
+
+.mr-bottom-nav__item {
+  min-height: 54px;
+  padding: 6px 4px;
+  border-radius: 16px;
+  color: var(--mr-on-surface-variant);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  transition: background-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
+
+  .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--mr-surface-low);
+    color: var(--mr-purple);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mr-yellow);
+    outline-offset: 1px;
+  }
+
+  &.is-active {
+    background-color: var(--mr-purple);
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(106, 27, 154, 0.28);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--mr-purple);
+      color: #ffffff !important;
+    }
+  }
+}
+
+.mr-bottom-nav__indicator {
+  width: 24px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--mr-yellow);
+  display: block;
+}
+
+// ============================================================================
+// 2. AdminSidebar (Persistent left sidebar >= lg, Bootstrap Offcanvas < lg)
+// ============================================================================
+.mr-admin-shell {
+  min-height: 100vh;
+}
+
+.mr-admin-topbar {
+  background-color: var(--mr-surface);
+  border-bottom: 2px solid var(--mr-outline-variant);
+  z-index: 1020;
+}
+
+.mr-admin-sidebar {
+  width: 280px !important;
+  background-color: var(--mr-surface) !important;
+  border-right: 2px solid var(--mr-outline-variant);
+
+  .offcanvas-body {
+    flex-grow: 1 !important;
+    padding: 0 !important;
+  }
+
+  @media (min-width: 992px) {
+    flex: 0 0 280px;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+.mr-admin-nav__item {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  color: var(--mr-on-surface-variant);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+
+  .material-symbols-outlined {
+    font-size: 22px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--mr-surface-low);
+    color: var(--mr-purple);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--mr-yellow);
+    outline-offset: 1px;
+  }
+
+  &.is-active {
+    background-color: var(--mr-purple);
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(106, 27, 154, 0.22);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--mr-purple);
+      color: #ffffff !important;
+    }
+  }
+}
+
+.mr-admin-nav__indicator {
+  width: 6px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--mr-yellow);
+  flex-shrink: 0;
+}
+
+.mr-logout-btn {
+  min-height: 52px;
+  border-radius: 16px;
+  background-color: var(--mr-error-container);
+  color: var(--mr-on-error-container);
+  border: 2px solid transparent;
+  font-weight: 600;
+  transition: transform 120ms ease-out, border-color 120ms ease-out, opacity 120ms ease-out;
+
+  &:hover {
+    background-color: var(--mr-error-container);
+    color: var(--mr-on-error-container);
+    border-color: var(--mr-red);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.mr-logout-btn__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background-color: var(--mr-red);
+  color: #ffffff;
+}
+
+// ============================================================================
+// 3. Login Screen Stitch & Bootstrap Validation Helpers
+// ============================================================================
+.mr-login-shell {
+  max-width: 448px;
+}
+
+.mr-segmented-toggle {
+  background-color: var(--mr-surface);
+  border: 2px solid var(--mr-outline-variant);
+  border-radius: 20px;
+  padding: 4px;
+}
+
+.mr-segmented-toggle__btn {
+  min-height: 48px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--mr-on-surface-variant);
+  border: 0;
+  background: transparent;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+
+  &:hover {
+    background-color: var(--mr-surface-low);
+    color: var(--mr-purple);
+  }
+
+  &.is-active {
+    background-color: var(--mr-purple);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(106, 27, 154, 0.25);
+
+    &:hover {
+      background-color: var(--mr-purple);
+      color: #ffffff;
+    }
+  }
+}
+
+.mr-input-icon-wrap {
+  position: relative;
+
+  .mr-input-icon-left {
+    position: absolute;
+    left: 14px;
+    top: 24px;
+    transform: translateY(-50%);
+    color: var(--mr-on-surface-variant);
+    pointer-events: none;
+    font-size: 20px;
+    z-index: 4;
+  }
+
+  .form-control {
+    min-height: 48px;
+    padding-left: 44px;
+  }
+
+  .form-control.mr-password-control {
+    padding-right: 48px;
+  }
+
+  .mr-input-pw-toggle {
+    position: absolute;
+    right: 4px;
+    top: 2px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: var(--mr-on-surface-variant);
+    z-index: 4;
+  }
+}
+
+.was-validated .mr-input-icon-wrap .form-control.mr-password-control:invalid,
+.was-validated .mr-input-icon-wrap .form-control.mr-password-control:valid,
+.mr-input-icon-wrap .form-control.mr-password-control.is-invalid,
+.mr-input-icon-wrap .form-control.mr-password-control.is-valid {
+  padding-right: 76px;
+  background-position: right 48px center;
+}
+
+.mr-login-error-alert {
+  background-color: $brand-error-container;
+  border: 2px solid $brand-red;
+  color: $brand-on-error-container;
+}
+
+// ============================================================================
+// 4. Forgot Password & Change Password Stitch Helpers
+// ============================================================================
+.mr-back-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  background-color: var(--mr-surface);
+  color: var(--mr-purple);
+  border: 2px solid var(--mr-outline-variant);
+  transition: background-color 120ms ease-out, transform 120ms ease-out;
+
+  &:hover {
+    background-color: var(--mr-primary-container);
+    color: var(--mr-purple);
+    border-color: var(--mr-purple);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.mr-forgot-mascot {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.mr-success-banner {
+  background-color: $brand-success-container;
+  border: 2px solid $brand-green;
+  color: $brand-on-success-container;
+}
+
+.mr-success-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: $brand-green;
+  color: #ffffff;
+}
+
+.mr-toast-icon-badge {
+  width: 34px;
+  height: 34px;
+}
+
+.mr-strength-seg {
+  height: 8px;
+  border-radius: 9999px;
+  background-color: $brand-surface-high;
+  transition: background-color 160ms ease-out;
+
+  &.is-weak {
+    background-color: $brand-red;
+  }
+
+  &.is-fair {
+    background-color: $brand-yellow;
+  }
+
+  &.is-strong {
+    background-color: $brand-green;
+  }
+}
+
+.mr-list-icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+}
+
+// ============================================================================
+// 5. Child Home Screen Stitch Helpers
+// ============================================================================
+.mr-home-shell {
+  max-width: 896px;
+}
+
+.mr-home-avatar {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid $brand-purple;
+}
+
+.mr-hero-card {
+  background: linear-gradient(135deg, $brand-purple 0%, $brand-on-primary-container 100%);
+  color: #ffffff;
+}
+
+.mr-hero-mascot-wrap {
+  width: 96px;
+  height: 96px;
+  background-color: $brand-background;
+
+  @media (min-width: 768px) {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+.mr-continue-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+}
+
+.mr-continue-chevron {
+  width: 40px;
+  height: 40px;
+}
+
+.mr-home-cat-card {
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+
+  &:hover {
+    opacity: 0.95;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.mr-cat-icon-tile {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+}
+
+.mr-cat-red {
+  background-color: $brand-error-container;
+  border-color: $brand-red !important;
+  color: $brand-on-error-container;
+
+  .mr-cat-icon-tile {
+    background-color: $brand-red;
+    color: #ffffff;
+  }
+}
+
+.mr-cat-blue {
+  background-color: $brand-secondary-container;
+  border-color: $brand-sky-blue !important;
+  color: $brand-on-secondary-container;
+
+  .mr-cat-icon-tile {
+    background-color: $brand-sky-blue;
+    color: #001d32;
+  }
+}
+
+.mr-cat-green {
+  background-color: $brand-success-container;
+  border-color: $brand-green !important;
+  color: $brand-on-success-container;
+
+  .mr-cat-icon-tile {
+    background-color: $brand-green;
+    color: #002204;
+  }
+}
+
+.mr-cat-pink {
+  background-color: $brand-tertiary-container;
+  border-color: $brand-pink !important;
+  color: $brand-on-tertiary-container;
+
+  .mr-cat-icon-tile {
+    background-color: $brand-pink;
+    color: #3e001f;
+  }
+}
+
+.mr-cat-yellow {
+  background-color: $brand-accent-container;
+  border-color: $brand-yellow !important;
+  color: $brand-on-accent-container;
+
+  .mr-cat-icon-tile {
+    background-color: $brand-yellow;
+    color: #241a00;
+  }
+}
+
+.mr-cat-purple {
+  background-color: $brand-primary-container;
+  border-color: $brand-purple !important;
+  color: $brand-on-primary-container;
+
+  .mr-cat-icon-tile {
+    background-color: $brand-purple;
+    color: #ffffff;
+  }
+}
+
+.mr-star-empty {
+  color: $brand-outline-variant;
+}
+
+// ============================================================================
+// 6. Quiz Screen Stitch Helpers (from /design/quiz_question/code.html)
+// ============================================================================
+.mr-quiz-shell {
+  max-width: 448px;
+}
+
+.mr-quiz-progress-card {
+  background-color: $brand-purple;
+  color: $brand-yellow;
+
+  .progress {
+    height: 12px;
+    background-color: $brand-on-primary-container;
+    border-radius: 9999px;
+  }
+
+  .progress-bar {
+    background-color: $brand-yellow;
+    border-radius: 9999px;
+    transition: width 240ms ease-out;
+  }
+}
+
+.mr-quiz-question-img {
+  width: 100%;
+  height: 176px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.mr-quiz-option {
+  min-height: 58px;
+  background-color: var(--mr-surface);
+  border: 2px solid var(--mr-outline-variant);
+  border-radius: 20px;
+  color: var(--mr-on-surface);
+  text-align: left;
+  transition: transform 120ms ease-out, border-color 120ms ease-out, background-color 120ms ease-out;
+
+  &:hover:not(:disabled) {
+    border-color: $brand-purple;
+    background-color: var(--mr-surface);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  &.is-correct {
+    background-color: $brand-success-container !important;
+    border-color: $brand-green !important;
+    color: $brand-on-success-container !important;
+
+    .mr-option-letter {
+      background-color: $brand-green !important;
+      color: #ffffff !important;
+    }
+  }
+
+  &.is-wrong {
+    background-color: $brand-error-container !important;
+    border-color: $brand-red !important;
+    color: $brand-on-error-container !important;
+
+    .mr-option-letter {
+      background-color: $brand-red !important;
+      color: #ffffff !important;
+    }
+  }
+}
+
+.mr-option-letter {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  font-family: $headings-font-family;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mr-option-letter-a {
+  background-color: $brand-pink;
+  color: $brand-on-tertiary-container;
+}
+
+.mr-option-letter-b {
+  background-color: $brand-sky-blue;
+  color: $brand-on-secondary-container;
+}
+
+.mr-option-letter-c {
+  background-color: $brand-yellow;
+  color: $brand-on-accent-container;
+}
+
+.mr-option-letter-d {
+  background-color: $brand-purple;
+  color: #ffffff;
+}
+
+.mr-quiz-timer-urgent {
+  background-color: $brand-error-container !important;
+  border-color: $brand-red !important;
+  color: $brand-on-error-container !important;
+}
+
+// ============================================================================
+// 7. Quiz Result Screen & CSS-only Confetti (from /design/quiz_result/code.html)
+// ============================================================================
+.mr-result-mascot {
+  width: 144px;
+  height: 144px;
+  object-fit: contain;
+}
+
+.mr-result-score-circle {
+  width: 112px;
+  height: 112px;
+  background-color: $brand-purple;
+  color: #ffffff;
+  border: 4px solid $brand-yellow;
+}
+
+@keyframes mrConfettiFall {
+  0% {
+    transform: translateY(-16px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(240px) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+.mr-confetti-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mr-confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  animation: mrConfettiFall 2.8s ease-in infinite;
+
+  &:nth-child(1) { left: 8%; background-color: $brand-yellow; animation-delay: 0s; }
+  &:nth-child(2) { left: 20%; background-color: $brand-pink; border-radius: 9999px; animation-delay: 0.35s; }
+  &:nth-child(3) { left: 34%; background-color: $brand-sky-blue; animation-delay: 0.7s; }
+  &:nth-child(4) { left: 50%; background-color: $brand-green; border-radius: 9999px; animation-delay: 0.2s; }
+  &:nth-child(5) { left: 66%; background-color: $brand-purple; animation-delay: 0.9s; }
+  &:nth-child(6) { left: 80%; background-color: $brand-yellow; border-radius: 9999px; animation-delay: 0.5s; }
+  &:nth-child(7) { left: 91%; background-color: $brand-pink; animation-delay: 1.1s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-confetti-piece {
+    animation: none;
+    opacity: 0.75;
+    top: 24px;
+  }
+}
+
+/* Safe-area top spacing so content never overlaps the mobile status bar */
+body {
+  padding-top: max(env(safe-area-inset-top, 0px), 24px);
+}

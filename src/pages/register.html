@@ -1,0 +1,129 @@
+<main class="position-relative min-vh-100 d-flex flex-column justify-content-center px-3 py-4 overflow-hidden bg-soft-white">
+  <div class="container mr-login-shell position-relative z-1 px-0">
+    <!-- Top Bar -->
+    <header class="d-flex align-items-center justify-content-between mb-3">
+      <button
+        id="register-back-btn"
+        type="button"
+        aria-label="Back to login"
+        class="btn mr-back-btn d-inline-flex align-items-center justify-content-center shadow-sm p-0"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <span class="badge rounded-pill bg-secondary-container d-inline-flex align-items-center gap-1 px-3 py-2 fw-semibold">
+        <span class="material-symbols-outlined filled text-secondary" style="font-size: 16px;" aria-hidden="true">person_add</span>
+        <span>New Explorer</span>
+      </span>
+    </header>
+
+    <div class="text-center mb-3">
+      <img id="register-logo-img" src="" alt="Mr.Brain logo" width="80" height="80" class="rounded-card object-fit-contain mb-1" />
+      <h1 class="font-headline fw-bold text-primary mb-1" style="font-size: 30px; line-height: 36px;">Create Account</h1>
+      <p class="text-on-surface-variant small mb-0">Join Mr.Brain and start winning gold stars!</p>
+    </div>
+
+    <div class="card rounded-card border border-outline-variant shadow-lg">
+      <div class="card-body p-4">
+        <form id="register-form" class="needs-validation d-flex flex-column gap-3" novalidate>
+          <div>
+            <label for="register-name" class="form-label fw-semibold small mb-1">Child's Name</label>
+            <div class="mr-input-icon-wrap">
+              <span class="material-symbols-outlined mr-input-icon-left" aria-hidden="true">face</span>
+              <input
+                id="register-name"
+                name="name"
+                type="text"
+                placeholder="Enter name"
+                class="form-control rounded-control"
+                required
+              />
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="register-age-group" class="form-label fw-semibold small mb-1">Age Group</label>
+            <select id="register-age-group" name="ageGroup" class="form-select rounded-control" style="min-height: 48px;" required>
+              <option value="5-7">Age 5 to 7</option>
+              <option value="8-10" selected>Age 8 to 10</option>
+              <option value="11-12">Age 11 to 12</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="form-label fw-semibold small mb-1">Choose Your Avatar</label>
+            <input type="hidden" id="register-avatar" name="avatar" value="lion" />
+            <div id="register-avatar-grid" class="row g-2"></div>
+          </div>
+
+          <div>
+            <label for="register-email" class="form-label fw-semibold small mb-1">Email</label>
+            <div class="mr-input-icon-wrap">
+              <span class="material-symbols-outlined mr-input-icon-left" aria-hidden="true">mail</span>
+              <input
+                id="register-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="Enter email"
+                class="form-control rounded-control"
+                required
+              />
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="register-password" class="form-label fw-semibold small mb-1">Password</label>
+            <div class="mr-input-icon-wrap">
+              <span class="material-symbols-outlined mr-input-icon-left" aria-hidden="true">lock</span>
+              <input
+                id="register-password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="At least 6 characters"
+                minlength="6"
+                class="form-control rounded-control mr-password-control"
+                required
+              />
+              <button
+                type="button"
+                data-toggle-target="register-password"
+                aria-label="Show password"
+                class="toggle-pw btn btn-link p-0 mr-input-pw-toggle d-flex align-items-center justify-content-center text-decoration-none"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+              </button>
+              <div class="invalid-feedback">Password must be at least 6 characters.</div>
+            </div>
+          </div>
+
+          <div
+            id="register-error-alert"
+            role="alert"
+            class="alert alert-danger mr-login-error-alert d-none align-items-center gap-2 rounded-control mb-0 py-2 px-3"
+          >
+            <span class="material-symbols-outlined filled text-danger flex-shrink-0" aria-hidden="true">error</span>
+            <span id="register-error-text" class="small fw-semibold">Could not create account.</span>
+          </div>
+
+          <button
+            id="register-submit-btn"
+            type="submit"
+            class="btn btn-primary w-100 mr-touch-target rounded-control fw-semibold shadow-sm d-flex align-items-center justify-content-center gap-2"
+          >
+            <span id="register-spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span id="register-btn-label">Create Account</span>
+          </button>
+
+          <div class="text-center small text-on-surface-variant">
+            Already have an account?
+            <a href="#login" class="fw-semibold text-primary text-decoration-none">Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>

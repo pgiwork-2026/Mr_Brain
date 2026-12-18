@@ -1,0 +1,104 @@
+// Mr.Brain — Bootstrap 5 Theme Overrides (Source of Truth: Stitch Design System)
+// Brand colours, 20px rounded corners, and Stitch typography tokens.
+
+// 1. Brand Colour Palette
+$brand-pink: #FF8FB8;
+$brand-sky-blue: #1EA7FD;
+$brand-purple: #6A1B9A;
+$brand-yellow: #FFC800;
+$brand-green: #3DB54A;
+$brand-red: #F44336;
+$brand-background: #FAFAFF;
+
+// Stitch Surface, Text, and Outline Tokens
+$brand-surface-lowest: #FFFFFF;
+$brand-surface-low: #F5EEFF;
+$brand-surface-container: #EFE8FA;
+$brand-surface-high: #E8DEFD;
+$brand-on-surface: #1E182F;
+$brand-on-surface-variant: #4A435C;
+$brand-outline: #7B738E;
+$brand-outline-variant: #CBC2E0;
+
+// Stitch Container / Tinted Surface Tokens
+$brand-primary-container: #F4D9FF;
+$brand-on-primary-container: #2F004B;
+$brand-secondary-container: #E8F2FF;
+$brand-on-secondary-container: #003353;
+$brand-tertiary-container: #FFECF0;
+$brand-on-tertiary-container: #600C35;
+$brand-accent-container: #FFEFD0;
+$brand-on-accent-container: #3E2E00;
+$brand-success-container: #C8FFC0;
+$brand-on-success-container: #00390B;
+$brand-error-container: #FFEDEA;
+$brand-on-error-container: #690002;
+
+// 2. Bootstrap 5 Semantic Colour Overrides
+$primary: $brand-purple;
+$secondary: $brand-sky-blue;
+$success: $brand-green;
+$info: $brand-sky-blue;
+$warning: $brand-yellow;
+$danger: $brand-red;
+$light: $brand-background;
+$dark: $brand-on-surface;
+
+$body-bg: $brand-background;
+$body-color: $brand-on-surface;
+$border-color: $brand-outline-variant;
+
+// 3. Typography (Baloo 2 for display/headings, Poppins for UI/body, Source Code Pro for mono)
+$font-family-sans-serif: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-family-monospace: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-family: 'Baloo 2', 'Poppins', system-ui, sans-serif;
+$headings-font-weight: 700;
+$headings-color: $brand-on-surface;
+
+// 4. Rounded 20px Corners & Component Tokens
+$border-radius-sm: 0.5rem;    // 8px
+$border-radius: 1.25rem;      // 20px
+$border-radius-lg: 1.25rem;   // 20px
+$border-radius-xl: 1.75rem;   // 28px
+$border-radius-pill: 9999px;
+
+$card-border-radius: 1.25rem; // 20px
+$card-bg: $brand-surface-lowest;
+$card-border-color: $brand-outline-variant;
+
+$btn-border-radius: 1rem;     // 16px
+$btn-border-radius-lg: 1.25rem;
+$btn-font-weight: 600;
+
+$input-border-radius: 1rem;   // 16px
+$input-bg: $brand-background;
+$input-border-color: $brand-outline-variant;
+$input-border-width: 2px;
+$input-focus-border-color: $brand-purple;
+
+$list-group-border-radius: 1.25rem;
+$list-group-border-color: $brand-outline-variant;
+
+$progress-border-radius: 9999px;
+$progress-bg: $brand-primary-container;
+$progress-bar-bg: $brand-purple;
+
+$toast-border-radius: 1.25rem;
+$modal-content-border-radius: 1.25rem;
+
+// 5. Merge Brand Colours into Bootstrap $theme-colors Map
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+
+$custom-colors: (
+  'pink': $brand-pink,
+  'sky-blue': $brand-sky-blue,
+  'purple': $brand-purple,
+  'yellow': $brand-yellow,
+  'green': $brand-green,
+  'red': $brand-red,
+  'soft-white': $brand-background
+);
+
+$theme-colors: map-merge($theme-colors, $custom-colors);

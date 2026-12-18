@@ -1,0 +1,120 @@
+<div class="container mr-quiz-shell px-3 pt-3 pb-4">
+  <!-- Top Profile Identity: Large Round Avatar + Small Yellow Edit Button, Name, Age Badge -->
+  <header class="text-center mb-3 pt-1">
+    <div class="position-relative d-inline-block mb-2">
+      <img
+        id="profile-avatar-img"
+        src=""
+        alt="Profile avatar"
+        class="rounded-circle shadow object-fit-cover bg-secondary-container"
+        style="width: 112px; height: 112px; object-position: top; border: 4px solid #6A1B9A;"
+      />
+      <button
+        id="profile-edit-avatar-btn"
+        type="button"
+        aria-label="Edit profile and avatar"
+        class="btn btn-warning rounded-circle position-absolute bottom-0 end-0 p-0 d-inline-flex align-items-center justify-content-center shadow"
+        style="width: 40px; height: 40px; border: 2px solid #FFFFFF;"
+      >
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">edit</span>
+      </button>
+    </div>
+
+    <h1 id="profile-name" class="font-headline fw-bold text-primary mb-1" style="font-size: 32px; line-height: 38px;">
+      Explorer
+    </h1>
+
+    <span class="badge rounded-pill bg-secondary-container border border-secondary d-inline-flex align-items-center gap-1 px-3 py-2 fw-semibold">
+      <span class="material-symbols-outlined filled text-secondary" style="font-size: 16px;" aria-hidden="true">cake</span>
+      <span id="profile-age-badge">Age 8 to 10</span>
+    </span>
+  </header>
+
+  <!-- Three Stat Cards: Quizzes Played, Average Score, Best Score -->
+  <section class="row g-2 mb-3" aria-label="Player statistics">
+    <div class="col-4">
+      <article class="card h-100 rounded-card bg-primary-container border-2 border-primary shadow-sm text-center p-2">
+        <span class="material-symbols-outlined filled text-primary mx-auto" style="font-size: 22px;" aria-hidden="true">quiz</span>
+        <span id="stat-quizzes-played" class="font-headline fw-bold fs-4 lh-sm">0</span>
+        <span class="small fw-semibold">Quizzes Played</span>
+      </article>
+    </div>
+
+    <div class="col-4">
+      <article class="card h-100 rounded-card bg-accent-container border-2 border-warning shadow-sm text-center p-2">
+        <span class="material-symbols-outlined filled text-warning mx-auto" style="font-size: 22px;" aria-hidden="true">star</span>
+        <span id="stat-average-score" class="font-headline fw-bold fs-4 lh-sm">0%</span>
+        <span class="small fw-semibold">Average Score</span>
+      </article>
+    </div>
+
+    <div class="col-4">
+      <article class="card h-100 rounded-card bg-success-container border-2 border-success shadow-sm text-center p-2">
+        <span class="material-symbols-outlined filled text-success mx-auto" style="font-size: 22px;" aria-hidden="true">emoji_events</span>
+        <span id="stat-best-score" class="font-headline fw-bold fs-4 lh-sm">0/10</span>
+        <span class="small fw-semibold">Best Score</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bootstrap List Group: Edit Profile, Change Password, Help, Red Logout Row -->
+  <section aria-label="Account options">
+    <div class="list-group rounded-card border border-outline-variant shadow-sm overflow-hidden">
+      <a
+        id="profile-edit-link"
+        href="#edit-profile"
+        class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-4 mr-touch-target"
+      >
+        <span class="d-flex align-items-center gap-3">
+          <span class="mr-list-icon-tile bg-secondary-container d-inline-flex align-items-center justify-content-center flex-shrink-0">
+            <span class="material-symbols-outlined filled" aria-hidden="true">edit</span>
+          </span>
+          <span class="fw-semibold">Edit Profile</span>
+        </span>
+        <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <a
+        id="profile-change-password-link"
+        href="#change-password"
+        class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-4 mr-touch-target"
+      >
+        <span class="d-flex align-items-center gap-3">
+          <span class="mr-list-icon-tile bg-primary-container d-inline-flex align-items-center justify-content-center flex-shrink-0">
+            <span class="material-symbols-outlined filled" aria-hidden="true">lock_reset</span>
+          </span>
+          <span class="fw-semibold">Change Password</span>
+        </span>
+        <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </a>
+
+      <button
+        id="profile-help-btn"
+        type="button"
+        class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-4 mr-touch-target"
+      >
+        <span class="d-flex align-items-center gap-3">
+          <span class="mr-list-icon-tile bg-tertiary-container d-inline-flex align-items-center justify-content-center flex-shrink-0">
+            <span class="material-symbols-outlined filled" aria-hidden="true">help</span>
+          </span>
+          <span class="fw-semibold">Help</span>
+        </span>
+        <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">chevron_right</span>
+      </button>
+
+      <button
+        id="public-logout-btn"
+        type="button"
+        class="list-group-item list-group-item-action bg-error-container border-0 d-flex align-items-center justify-content-between py-3 px-4 mr-touch-target"
+      >
+        <span class="d-flex align-items-center gap-3">
+          <span class="mr-logout-btn__icon d-inline-flex align-items-center justify-content-center flex-shrink-0">
+            <span class="material-symbols-outlined filled" aria-hidden="true">logout</span>
+          </span>
+          <span class="fw-semibold">Logout</span>
+        </span>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </button>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,242 @@
+<div class="container-fluid py-3 px-3 px-lg-4">
+  <div class="mb-4">
+    <h1 class="h3 fw-bold mb-1">App Settings</h1>
+    <p class="text-muted small mb-0">Configure general app info, quiz behavior, and your admin account</p>
+  </div>
+
+  <!-- Bootstrap Tabs -->
+  <ul class="nav nav-tabs mb-4" id="settings-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="tab-general-btn" data-bs-toggle="tab" data-bs-target="#tab-general" type="button" role="tab">General</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-quiz-btn" data-bs-toggle="tab" data-bs-target="#tab-quiz" type="button" role="tab">Quiz</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-manage-quizzes-btn" data-bs-toggle="tab" data-bs-target="#tab-manage-quizzes" type="button" role="tab">Add Quiz &amp; Category</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-account-btn" data-bs-toggle="tab" data-bs-target="#tab-account" type="button" role="tab">Admin Account</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-password-btn" data-bs-toggle="tab" data-bs-target="#tab-password" type="button" role="tab">Change Password</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <!-- General Tab -->
+    <div class="tab-pane fade show active" id="tab-general" role="tabpanel">
+      <form id="settings-general-form" class="card border-0 shadow-sm rounded-4 needs-validation" novalidate>
+        <div class="card-body d-flex flex-column gap-3">
+          <div>
+            <label for="set-app-name" class="form-label fw-semibold small">App Name</label>
+            <input id="set-app-name" type="text" class="form-control rounded-control" value="Mr.Brain" required />
+            <div class="invalid-feedback">Please enter the app name.</div>
+          </div>
+
+          <div>
+            <label for="set-logo-upload" class="form-label fw-semibold small">App Logo</label>
+            <div class="d-flex align-items-center gap-3">
+              <img id="set-logo-preview" src="" alt="Logo preview" class="rounded-4 border" width="64" height="64" style="object-fit: cover;" />
+              <input id="set-logo-upload" type="file" accept="image/*" class="form-control rounded-control" />
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="set-contact-email" class="form-label fw-semibold small">Contact Email</label>
+              <input id="set-contact-email" type="email" class="form-control rounded-control" value="support@mrbrain.app" required />
+              <div class="invalid-feedback">Please enter a valid contact email.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="set-support-phone" class="form-label fw-semibold small">Support Phone</label>
+              <input id="set-support-phone" type="tel" class="form-control rounded-control" value="+1 800 555 0199" required />
+              <div class="invalid-feedback">Please enter a support phone number.</div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Save General Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Quiz Tab -->
+    <div class="tab-pane fade" id="tab-quiz" role="tabpanel">
+      <form id="settings-quiz-form" class="card border-0 shadow-sm rounded-4 needs-validation" novalidate>
+        <div class="card-body d-flex flex-column gap-3">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="set-q-count" class="form-label fw-semibold small">Questions per Quiz</label>
+              <input id="set-q-count" type="number" min="1" max="50" class="form-control rounded-control" value="10" required />
+              <div class="invalid-feedback">Enter a number between 1 and 50.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="set-q-time" class="form-label fw-semibold small">Time per Question (seconds)</label>
+              <input id="set-q-time" type="number" min="5" max="300" class="form-control rounded-control" value="30" required />
+              <div class="invalid-feedback">Enter a number between 5 and 300 seconds.</div>
+            </div>
+          </div>
+
+          <div class="form-check form-switch">
+            <input id="set-show-correct" class="form-check-input" type="checkbox" role="switch" checked />
+            <label for="set-show-correct" class="form-check-label fw-semibold">Show correct answer after tapping</label>
+          </div>
+
+          <div class="form-check form-switch">
+            <input id="set-shuffle-q" class="form-check-input" type="checkbox" role="switch" checked />
+            <label for="set-shuffle-q" class="form-check-label fw-semibold">Shuffle questions</label>
+          </div>
+
+          <div class="form-check form-switch">
+            <input id="set-sound-fx" class="form-check-input" type="checkbox" role="switch" checked />
+            <label for="set-sound-fx" class="form-check-label fw-semibold">Sound effects</label>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Save Quiz Settings</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Admin Account Tab -->
+    <div class="tab-pane fade" id="tab-account" role="tabpanel">
+      <form id="settings-account-form" class="card border-0 shadow-sm rounded-4 needs-validation" novalidate>
+        <div class="card-body d-flex flex-column gap-3">
+          <div>
+            <label for="set-admin-name" class="form-label fw-semibold small">Admin Name</label>
+            <input id="set-admin-name" type="text" class="form-control rounded-control" required />
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+
+          <div>
+            <label for="set-admin-email" class="form-label fw-semibold small">Admin Email</label>
+            <input id="set-admin-email" type="email" class="form-control rounded-control" required />
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+
+          <div>
+            <label for="set-admin-avatar" class="form-label fw-semibold small">Avatar</label>
+            <select id="set-admin-avatar" class="form-select rounded-control">
+              <option value="default">Default</option>
+              <option value="lion">Lion</option>
+              <option value="panda">Panda</option>
+              <option value="bunny">Bunny</option>
+              <option value="fox">Fox</option>
+              <option value="koala">Koala</option>
+              <option value="owl">Owl</option>
+              <option value="penguin">Penguin</option>
+              <option value="elephant">Elephant</option>
+            </select>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Save Admin Account</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Change Password Tab -->
+    <div class="tab-pane fade" id="tab-password" role="tabpanel">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body">
+          <h2 class="h6 fw-bold mb-2">Change Password</h2>
+          <p class="text-muted small mb-3">Update your admin password securely with re-authentication.</p>
+          <button id="set-open-change-pw" type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+            Open Change Password
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Quiz & Category Tab -->
+    <div class="tab-pane fade" id="tab-manage-quizzes" role="tabpanel">
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <form id="settings-add-category-form" class="card border-0 shadow-sm rounded-4 needs-validation" novalidate>
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 class="h6 fw-bold mb-0">Add Category</h2>
+              <div>
+                <label for="cat-name-input" class="form-label fw-semibold small">Category Name</label>
+                <input id="cat-name-input" type="text" class="form-control rounded-control" placeholder="e.g. Space" required />
+                <div class="invalid-feedback">Please enter a category name.</div>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="cat-icon-input" class="form-label fw-semibold small">Icon</label>
+                  <input id="cat-icon-input" type="text" class="form-control rounded-control" value="quiz" required />
+                </div>
+                <div class="col-6">
+                  <label for="cat-color-select" class="form-label fw-semibold small">Color</label>
+                  <select id="cat-color-select" class="form-select rounded-control">
+                    <option value="purple">Purple</option>
+                    <option value="blue">Sky Blue</option>
+                    <option value="green">Green</option>
+                    <option value="pink">Pink</option>
+                    <option value="yellow">Yellow</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Add Category</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-12 col-lg-7">
+          <form id="settings-add-question-form" class="card border-0 shadow-sm rounded-4 needs-validation" novalidate>
+            <div class="card-body d-flex flex-column gap-3">
+              <h2 class="h6 fw-bold mb-0">Add Quiz Question</h2>
+              <div>
+                <label for="q-category-select" class="form-label fw-semibold small">Category</label>
+                <select id="q-category-select" class="form-select rounded-control" required></select>
+                <div class="invalid-feedback">Please select a category.</div>
+              </div>
+              <div>
+                <label for="q-text-input" class="form-label fw-semibold small">Question</label>
+                <input id="q-text-input" type="text" class="form-control rounded-control" placeholder="Enter quiz question" required />
+                <div class="invalid-feedback">Please enter a question.</div>
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <input id="q-opt-1" type="text" class="form-control rounded-control" placeholder="Option 1" required />
+                </div>
+                <div class="col-6">
+                  <input id="q-opt-2" type="text" class="form-control rounded-control" placeholder="Option 2" required />
+                </div>
+                <div class="col-6">
+                  <input id="q-opt-3" type="text" class="form-control rounded-control" placeholder="Option 3" required />
+                </div>
+                <div class="col-6">
+                  <input id="q-opt-4" type="text" class="form-control rounded-control" placeholder="Option 4" required />
+                </div>
+              </div>
+              <div>
+                <label for="q-correct-select" class="form-label fw-semibold small">Correct Option</label>
+                <select id="q-correct-select" class="form-select rounded-control" required>
+                  <option value="0">Option 1</option>
+                  <option value="1">Option 2</option>
+                  <option value="2">Option 3</option>
+                  <option value="3">Option 4</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">Add Question</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Green Success Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="settings-toast" class="toast align-items-center text-bg-success border-0 rounded-4" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div id="settings-toast-body" class="toast-body fw-semibold">Settings saved successfully.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+</div>

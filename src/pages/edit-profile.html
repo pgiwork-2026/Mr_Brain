@@ -1,0 +1,125 @@
+<div class="container mr-quiz-shell px-3 pt-3 pb-4">
+  <!-- Contextual Top Header -->
+  <header class="d-flex align-items-center gap-3 mb-3">
+    <button
+      id="edit-profile-back-btn"
+      type="button"
+      aria-label="Back to Profile"
+      class="btn mr-back-btn d-inline-flex align-items-center justify-content-center shadow-sm p-0 flex-shrink-0"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+    </button>
+    <h1 class="font-headline fw-bold text-primary mb-0" style="font-size: 28px; line-height: 34px;">Edit Profile</h1>
+  </header>
+
+  <!-- Current Avatar + "Change avatar" Button -->
+  <section class="text-center mb-3" aria-label="Profile avatar">
+    <div class="position-relative d-inline-block mb-2">
+      <img
+        id="current-avatar-img"
+        src=""
+        alt="Current avatar"
+        class="rounded-circle shadow object-fit-cover bg-secondary-container"
+        style="width: 112px; height: 112px; object-position: top; border: 4px solid #6A1B9A;"
+      />
+      <span
+        class="rounded-circle bg-warning position-absolute bottom-0 end-0 d-inline-flex align-items-center justify-content-center shadow-sm"
+        style="width: 36px; height: 36px; border: 2px solid #FFFFFF;"
+        aria-hidden="true"
+      >
+        <span class="material-symbols-outlined filled" style="font-size: 18px;">pets</span>
+      </span>
+    </div>
+
+    <div>
+      <button
+        id="toggle-avatar-grid-btn"
+        type="button"
+        aria-expanded="true"
+        aria-controls="animal-avatar-grid-card"
+        class="btn btn-warning rounded-pill fw-semibold px-4 mr-touch-target shadow-sm d-inline-flex align-items-center gap-2"
+      >
+        <span class="material-symbols-outlined filled" style="font-size: 18px;" aria-hidden="true">photo_camera</span>
+        <span>Change avatar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Grid of 8 Cute Animal Avatars -->
+  <section
+    id="animal-avatar-grid-card"
+    class="card rounded-card border border-outline-variant shadow-sm p-3 mb-3"
+    aria-label="Choose an animal avatar"
+  >
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <h2 class="fw-semibold small mb-0">Choose an animal avatar</h2>
+      <span class="badge rounded-pill bg-primary-container px-2 py-1">8 cute pets</span>
+    </div>
+
+    <div id="avatar-options-grid" class="row g-2" role="radiogroup" aria-label="Animal avatars">
+      <!-- 8 animal avatars rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- Bootstrap 5 Form Card: Name, Age group, Email, Save Changes -->
+  <section aria-label="Profile details form">
+    <div class="card rounded-card border border-outline-variant shadow-sm">
+      <div class="card-body p-4">
+        <form id="edit-profile-form" class="needs-validation d-flex flex-column gap-3" novalidate>
+          <div>
+            <label for="profile-name-input" class="form-label fw-semibold small mb-1">Name</label>
+            <input
+              id="profile-name-input"
+              name="name"
+              type="text"
+              placeholder="Enter your name"
+              class="form-control rounded-control"
+              style="min-height: 48px;"
+              required
+            />
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+
+          <div>
+            <label for="profile-age-group" class="form-label fw-semibold small mb-1">Age group</label>
+            <select
+              id="profile-age-group"
+              name="ageGroup"
+              class="form-select rounded-control"
+              style="min-height: 48px;"
+              required
+            >
+              <option value="5-7">Age 5 to 7</option>
+              <option value="8-10">Age 8 to 10</option>
+              <option value="11-12">Age 11 to 12</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="profile-email-input" class="form-label fw-semibold small mb-1">Email</label>
+            <input
+              id="profile-email-input"
+              name="email"
+              type="email"
+              placeholder="Enter parent email"
+              class="form-control rounded-control"
+              style="min-height: 48px;"
+              required
+            />
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+
+          <button
+            id="save-profile-btn"
+            type="submit"
+            class="btn btn-primary w-100 mr-touch-target rounded-pill fw-semibold shadow-sm mt-1 d-flex align-items-center justify-content-center gap-2"
+          >
+            <span id="save-profile-spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span class="material-symbols-outlined filled" style="font-size: 18px;" aria-hidden="true">check_circle</span>
+            <span id="save-profile-label">Save Changes</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>

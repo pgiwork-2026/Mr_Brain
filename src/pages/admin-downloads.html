@@ -1,0 +1,114 @@
+<div class="container-fluid py-3 px-3 px-lg-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Total Downloads</h1>
+      <p class="text-muted small mb-0">Anonymous first-launch install tracking across Android, iOS, and Web</p>
+    </div>
+    <button id="downloads-export-btn" type="button" class="btn btn-primary rounded-pill px-3 d-inline-flex align-items-center gap-1">
+      <span class="material-symbols-outlined fs-6" aria-hidden="true">download</span>
+      <span>Export CSV</span>
+    </button>
+  </div>
+
+  <!-- 3 Stat Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(106, 27, 154, 0.12); color: #6A1B9A;">
+            <span class="material-symbols-outlined" aria-hidden="true">install_mobile</span>
+          </div>
+          <div>
+            <div class="text-muted small fw-semibold">Total</div>
+            <div id="dl-stat-total" class="fs-4 fw-bold placeholder-glow"><span class="placeholder col-6 rounded"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(30, 167, 253, 0.14); color: #1EA7FD;">
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+          </div>
+          <div>
+            <div class="text-muted small fw-semibold">This Month</div>
+            <div id="dl-stat-month" class="fs-4 fw-bold placeholder-glow"><span class="placeholder col-6 rounded"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(61, 181, 74, 0.14); color: #3DB54A;">
+            <span class="material-symbols-outlined" aria-hidden="true">today</span>
+          </div>
+          <div>
+            <div class="text-muted small fw-semibold">Today</div>
+            <div id="dl-stat-today" class="fs-4 fw-bold placeholder-glow"><span class="placeholder col-6 rounded"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="h6 fw-bold mb-0">Downloads Over Time</h2>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Grouping">
+              <button type="button" class="btn btn-primary" data-range="daily">Daily</button>
+              <button type="button" class="btn btn-outline-primary" data-range="weekly">Weekly</button>
+              <button type="button" class="btn btn-outline-primary" data-range="monthly">Monthly</button>
+            </div>
+          </div>
+          <div style="height: 260px; position: relative;">
+            <canvas id="dl-bar-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h6 fw-bold mb-3">By Platform</h2>
+          <div class="flex-grow-1 d-flex align-items-center justify-content-center" style="min-height: 220px; position: relative;">
+            <canvas id="dl-donut-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Downloads Per Day Table -->
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body">
+      <h2 class="h6 fw-bold mb-3">Downloads Per Day</h2>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Android</th>
+              <th scope="col">iOS</th>
+              <th scope="col">Web</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="dl-table-body">
+            <tr>
+              <td colspan="5" class="text-center text-muted py-4">Loading downloads...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

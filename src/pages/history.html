@@ -1,0 +1,64 @@
+<div class="container mr-quiz-shell px-3 pt-3 pb-4">
+  <!-- Header: "My Quiz History" + Total Stars Pill -->
+  <header class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <h1 class="font-headline fw-bold text-primary mb-0" style="font-size: 28px; line-height: 34px;">My Quiz History</h1>
+      <p class="small text-on-surface-variant mb-0">See how many stars you earned</p>
+    </div>
+    <span class="badge rounded-pill bg-accent-container border border-warning d-inline-flex align-items-center gap-1 px-3 py-2 fw-semibold font-monospace flex-shrink-0">
+      <span class="material-symbols-outlined filled text-warning" style="font-size: 18px;" aria-hidden="true">star</span>
+      <span id="history-total-stars">0</span>
+    </span>
+  </header>
+
+  <!-- Category Filter Chips -->
+  <section class="mb-3" aria-label="Filter quiz history by category">
+    <div id="history-filter-chips" class="d-flex flex-wrap gap-2">
+      <!-- Filter chips rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- Loading State -->
+  <div id="history-loading" class="card rounded-card border border-outline-variant shadow-sm p-4 text-center mb-3">
+    <div class="spinner-border text-primary mx-auto mb-2" role="status" aria-hidden="true"></div>
+    <div class="small fw-semibold text-on-surface-variant">Loading your quiz history...</div>
+  </div>
+
+  <!-- Completed Quizzes List -->
+  <section id="history-list-section" class="d-none" aria-label="Completed quizzes">
+    <div id="history-list" class="d-flex flex-column gap-2 mb-3">
+      <!-- History rows rendered dynamically -->
+    </div>
+
+    <!-- Pagination: Load More (when > 20 items) -->
+    <div id="history-pagination-wrap" class="d-none text-center">
+      <button
+        id="history-load-more-btn"
+        type="button"
+        class="btn btn-outline-primary rounded-control mr-touch-target fw-semibold px-4"
+      >
+        Load more (<span id="history-remaining-count">0</span> more)
+      </button>
+    </div>
+  </section>
+
+  <!-- Friendly Empty State -->
+  <section id="history-empty-state" class="d-none" aria-label="Empty quiz history">
+    <article class="card rounded-card border-2 border-dashed border-outline-variant shadow-sm p-4 text-center">
+      <img
+        id="history-empty-img"
+        src=""
+        alt="Sleeping pink brain mascot resting on a blue cloud with yellow stars"
+        class="mx-auto mb-2 rounded-card object-fit-contain"
+        style="width: 112px; height: 112px;"
+      />
+      <h2 class="font-headline fw-bold text-primary fs-5 mb-1">No quizzes yet. Let's play!</h2>
+      <p class="small text-on-surface-variant mb-3">Pick any topic on Home to earn your first gold stars.</p>
+      <div>
+        <a href="#home" class="btn btn-primary rounded-control mr-touch-target fw-semibold px-4 d-inline-flex align-items-center">
+          Go to Home
+        </a>
+      </div>
+    </article>
+  </section>
+</div>

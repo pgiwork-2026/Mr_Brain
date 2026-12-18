@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr.Brain — Change Password</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bubblegum-pink': '#FF8FB8',
+        'sky-blue': '#1EA7FD',
+        'deep-purple': '#6A1B9A',
+        'sunny-yellow': '#FFC800',
+        'correct-green': '#3DB54A',
+        'wrong-red': '#F44336',
+        'soft-white': '#FAFAFF',
+        'primary': '#6A1B9A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F4D9FF',
+        'on-primary-container': '#2F004B',
+        'secondary': '#1EA7FD',
+        'on-secondary': '#001D32',
+        'secondary-container': '#E8F2FF',
+        'on-secondary-container': '#003353',
+        'tertiary': '#FF8FB8',
+        'on-tertiary': '#3E001F',
+        'tertiary-container': '#FFECF0',
+        'on-tertiary-container': '#600C35',
+        'accent': '#FFC800',
+        'on-accent': '#241A00',
+        'accent-container': '#FFEFD0',
+        'on-accent-container': '#3E2E00',
+        'success': '#3DB54A',
+        'on-success': '#002204',
+        'success-container': '#C8FFC0',
+        'on-success-container': '#00390B',
+        'error': '#F44336',
+        'on-error': '#410001',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690002',
+        'surface': '#FAFAFF',
+        'on-surface': '#1E182F',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5EEFF',
+        'surface-container': '#EFE8FA',
+        'surface-container-high': '#E8DEFD',
+        'on-surface-variant': '#4A435C',
+        'outline': '#7B738E',
+        'outline-variant': '#CBC2E0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'card': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Baloo 2"', 'sans-serif'],
+        'headline': ['"Baloo 2"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="relative min-h-[884px] w-full overflow-x-hidden bg-surface flex flex-col px-gutter-md pt-gutter-lg pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Subtle Sparkle Accents -->
+    <div class="pointer-events-none select-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <span class="material-symbols-outlined text-sunny-yellow text-headline-md absolute top-14 right-5 opacity-85" style="font-variation-settings: &#39;FILL&#39; 1;">auto_awesome</span>
+      <span class="material-symbols-outlined text-bubblegum-pink text-headline-sm absolute bottom-32 left-4 opacity-75" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+    </div>
+
+    <!-- Bootstrap 5 12-Column Responsive Container -->
+    <div class="w-full max-w-md mx-auto grid grid-cols-12 gap-gutter-md relative z-10 content-start">
+
+      <!-- Contextual Header -->
+      <header class="col-span-12 flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Back to Profile" class="w-12 h-12 rounded-full bg-surface-container-lowest text-primary border-2 border-outline-variant flex items-center justify-center shadow-sm hover:bg-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <div>
+            <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Change Password</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Keep your Mr.Brain account safe</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Green Success Toast -->
+      <div class="col-span-12">
+        <div id="password-success-toast" role="status" aria-live="polite" class="w-full rounded-card bg-success-container border-2 border-success px-gutter-md py-gutter-sm shadow-md flex items-center gap-gutter-sm text-on-success-container">
+          <span class="w-9 h-9 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+          </span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Password changed successfully.</span>
+        </div>
+      </div>
+
+      <!-- Password Form Card (20px rounded corners, soft shadow) -->
+      <section class="col-span-12">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface-container-lowest rounded-card p-gutter-lg shadow-lg border border-outline-variant">
+          <form id="change-password-form" class="flex flex-col gap-gutter-md" novalidate>
+
+            <!-- Old Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="old-password" class="font-label text-label-md text-on-surface">
+                <span data-design-text-token="label-md">Old Password</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="old-password" name="oldPassword" type="password" autocomplete="current-password" placeholder="Enter current password" class="w-full min-h-12 pl-11 pr-12 rounded-md border-2 border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-4 focus:ring-primary-container focus:outline-none">
+                <button type="button" data-toggle-target="old-password" aria-label="Show old password" class="toggle-pw absolute right-1 w-11 h-11 rounded-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- New Password + Strength Bar -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-password" class="font-label text-label-md text-on-surface">
+                <span data-design-text-token="label-md">New Password</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">vpn_key</span>
+                <input id="new-password" name="newPassword" type="password" autocomplete="new-password" placeholder="Create a new password" class="w-full min-h-12 pl-11 pr-12 rounded-md border-2 border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-4 focus:ring-primary-container focus:outline-none">
+                <button type="button" data-toggle-target="new-password" aria-label="Show new password" class="toggle-pw absolute right-1 w-11 h-11 rounded-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+
+              <!-- Password Strength Bar -->
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Password strength</span>
+                  <span id="strength-label" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Strong</span>
+                </div>
+                <div role="progressbar" aria-label="Password strength" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" class="w-full grid grid-cols-4 gap-gutter-xs">
+                  <span id="seg-1" class="h-2 rounded-full bg-success"></span>
+                  <span id="seg-2" class="h-2 rounded-full bg-success"></span>
+                  <span id="seg-3" class="h-2 rounded-full bg-success"></span>
+                  <span id="seg-4" class="h-2 rounded-full bg-surface-container-high"></span>
+                </div>
+                <p class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Use 8 or more characters with letters and numbers.</p>
+              </div>
+            </div>
+
+            <!-- Confirm New Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="confirm-password" class="font-label text-label-md text-on-surface">
+                <span data-design-text-token="label-md">Confirm New Password</span>
+              </label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">check_circle</span>
+                <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password" class="w-full min-h-12 pl-11 pr-12 rounded-md border-2 border-outline-variant bg-surface font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-4 focus:ring-primary-container focus:outline-none">
+                <button type="button" data-toggle-target="confirm-password" aria-label="Show confirm password" class="toggle-pw absolute right-1 w-11 h-11 rounded-md text-on-surface-variant hover:text-primary hover:bg-surface-container-low flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Large Purple Update Password Button -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-12 mt-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg shadow-md hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg">Update Password</span>
+            </button>
+
+          </form>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fixed Bottom Navigation Bar (Public User: Home, Quiz, History, Profile — Profile Active) -->
+  <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t-2 border-outline-variant shadow-lg px-gutter-sm py-gutter-xs">
+    <div class="w-full max-w-md mx-auto grid grid-cols-4 gap-gutter-xs items-center">
+      <!-- Home -->
+      <a href="#home" class="min-h-12 py-gutter-xs px-gutter-xs rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+
+      <!-- Quiz -->
+      <a href="#quiz" class="min-h-12 py-gutter-xs px-gutter-xs rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">quiz</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Quiz</span>
+      </a>
+
+      <!-- History -->
+      <a href="#history" class="min-h-12 py-gutter-xs px-gutter-xs rounded-md flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+      </a>
+
+      <!-- Profile (Active: purple highlight + sunny yellow indicator) -->
+      <a href="#profile" aria-current="page" class="relative min-h-12 py-gutter-xs px-gutter-xs rounded-md bg-primary text-on-primary flex flex-col items-center justify-center gap-gutter-xs shadow-sm">
+        <span class="w-6 h-1 rounded-full bg-accent block" aria-hidden="true"></span>
+        <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      var toggleBtns = document.querySelectorAll('.toggle-pw');
+      toggleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-toggle-target');
+          var input = document.getElementById(targetId);
+          var icon = btn.querySelector('.material-symbols-outlined');
+          var isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      var newPw = document.getElementById('new-password');
+      var strengthLabel = document.getElementById('strength-label');
+      var segs = [
+        document.getElementById('seg-1'),
+        document.getElementById('seg-2'),
+        document.getElementById('seg-3'),
+        document.getElementById('seg-4')
+      ];
+
+      newPw.addEventListener('input', function () {
+        var val = newPw.value || '';
+        var score = 0;
+        if (val.length >= 4) score++;
+        if (val.length >= 8) score++;
+        if (/[0-9]/.test(val) && /[a-zA-Z]/.test(val)) score++;
+        if (/[^a-zA-Z0-9]/.test(val) || val.length >= 12) score++;
+
+        var labels = ['Too short', 'Weak', 'Fair', 'Strong', 'Super Strong'];
+        var colors = ['bg-surface-container-high', 'bg-error', 'bg-accent', 'bg-success', 'bg-success'];
+        strengthLabel.textContent = labels[score];
+
+        segs.forEach(function (seg, idx) {
+          seg.className = 'h-2 rounded-full ' + (idx < score ? colors[score] : 'bg-surface-container-high');
+        });
+      });
+
+      var form = document.getElementById('change-password-form');
+      var toast = document.getElementById('password-success-toast');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        toast.removeAttribute('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

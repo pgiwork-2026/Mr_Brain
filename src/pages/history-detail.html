@@ -1,0 +1,95 @@
+<div class="container mr-quiz-shell px-3 pt-3 pb-4">
+  <!-- Top Header: Back Arrow, Category Title, Category Icon -->
+  <header class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <div class="d-flex align-items-center gap-2 min-w-0">
+      <button
+        id="history-detail-back-btn"
+        type="button"
+        aria-label="Back to History"
+        class="btn mr-back-btn d-inline-flex align-items-center justify-content-center shadow-sm p-0 flex-shrink-0"
+      >
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="min-w-0">
+        <h1 id="detail-title" class="font-headline fw-bold text-primary mb-0 text-truncate" style="font-size: 24px; line-height: 30px;">
+          Quiz Detail
+        </h1>
+        <p class="small text-on-surface-variant mb-0">Completed Attempt</p>
+      </div>
+    </div>
+
+    <span
+      id="detail-category-tile"
+      class="mr-list-icon-tile border bg-success-container border-success d-inline-flex align-items-center justify-content-center flex-shrink-0"
+    >
+      <span id="detail-category-icon" class="material-symbols-outlined filled" aria-hidden="true">pets</span>
+    </span>
+  </header>
+
+  <div id="detail-missing" class="alert alert-warning rounded-card d-none" role="status">
+    Quiz attempt not found. <a href="#history" class="alert-link">Back to History</a>
+  </div>
+
+  <div id="detail-content">
+    <!-- Summary Card -->
+    <section class="mb-3">
+      <article class="card rounded-card border border-outline-variant shadow-sm">
+        <div class="card-body p-4">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <div>
+              <p id="detail-date" class="small text-on-surface-variant mb-1"></p>
+              <div class="d-flex align-items-baseline gap-2">
+                <span id="detail-score" class="font-headline fw-bold text-primary" style="font-size: 32px; line-height: 38px;">0/10</span>
+                <span class="small fw-semibold text-on-surface-variant">Score</span>
+              </div>
+            </div>
+
+            <div
+              id="detail-stars"
+              class="bg-accent-container border border-warning rounded-pill px-3 py-2 d-flex align-items-center gap-1"
+              aria-label="0 gold stars earned"
+            ></div>
+          </div>
+
+          <div class="row g-2 pt-3 border-top border-outline-variant small fw-semibold">
+            <div class="col-4 d-flex align-items-center gap-1">
+              <span class="material-symbols-outlined filled text-success" style="font-size: 18px;" aria-hidden="true">check_circle</span>
+              <span id="detail-correct">0 Correct</span>
+            </div>
+            <div class="col-4 d-flex align-items-center gap-1">
+              <span class="material-symbols-outlined filled text-danger" style="font-size: 18px;" aria-hidden="true">cancel</span>
+              <span id="detail-wrong">0 Wrong</span>
+            </div>
+            <div class="col-4 d-flex align-items-center justify-content-end gap-1 font-monospace">
+              <span class="material-symbols-outlined filled text-secondary" style="font-size: 18px;" aria-hidden="true">schedule</span>
+              <span id="detail-time">00:00</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bootstrap 5 Accordion of Questions -->
+    <section class="mb-3" aria-label="Question review list">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="font-headline fw-bold fs-5 mb-0">Question Review</h2>
+        <span id="detail-q-count" class="small fw-semibold text-on-surface-variant">0 Questions</span>
+      </div>
+
+      <div id="detail-accordion" class="accordion d-flex flex-column gap-2">
+        <!-- Accordion items rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Play this quiz again -->
+    <div>
+      <button
+        id="detail-play-again-btn"
+        type="button"
+        class="btn btn-primary w-100 mr-touch-target rounded-control fw-semibold shadow-sm"
+      >
+        Play this quiz again
+      </button>
+    </div>
+  </div>
+</div>

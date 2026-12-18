@@ -1,0 +1,80 @@
+<main class="position-relative min-vh-100 w-100 overflow-hidden bg-soft-white d-flex flex-column justify-content-between px-4 py-4">
+  <!-- Decorative floating stars & colourful ABC letters (from /design/splash_screen/code.html) -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 pe-none user-select-none" aria-hidden="true">
+    <!-- Top-left cluster -->
+    <span class="material-symbols-outlined filled text-warning position-absolute mr-splash-float" style="top: 32px; left: 24px; font-size: 32px;">star</span>
+    <span class="font-display fw-bold text-pink position-absolute mr-letter-a" style="top: 80px; left: 48px; font-size: 24px;">A</span>
+
+    <!-- Top-right cluster -->
+    <span class="font-display fw-bold text-sky-blue position-absolute mr-letter-b-top" style="top: 40px; right: 32px; font-size: 24px;">B</span>
+    <span class="material-symbols-outlined filled text-warning position-absolute" style="top: 96px; right: 24px; font-size: 24px;">auto_awesome</span>
+
+    <!-- Mid-left & mid-right accents -->
+    <span class="material-symbols-outlined filled text-warning position-absolute" style="top: 33%; left: 16px; font-size: 24px; opacity: 0.85;">star</span>
+    <span class="font-display fw-bold text-warning position-absolute mr-letter-c" style="top: 50%; right: 20px; font-size: 24px;">C</span>
+
+    <!-- Lower-left & lower-right accents -->
+    <span class="font-display fw-bold text-primary position-absolute mr-letter-b-bottom" style="bottom: 128px; left: 28px; font-size: 24px;">B</span>
+    <span class="material-symbols-outlined filled text-warning position-absolute mr-splash-float" style="bottom: 144px; right: 28px; font-size: 32px;">star</span>
+    <span class="material-symbols-outlined filled text-pink position-absolute" style="bottom: 96px; left: 48px; font-size: 20px; opacity: 0.8;">auto_awesome</span>
+  </div>
+
+  <!-- Top Kid-Safe Quiz World Badge -->
+  <div class="container position-relative z-1 pt-2" style="max-width: 448px;">
+    <div class="row">
+      <div class="col-12 d-flex justify-content-center">
+        <span class="badge rounded-pill bg-secondary-container d-inline-flex align-items-center gap-1 px-3 py-2 fw-semibold">
+          <span class="material-symbols-outlined filled text-secondary" style="font-size: 16px;" aria-hidden="true">verified_user</span>
+          <span>Kid-Safe Quiz World</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center Hero: Mr.Brain Logo & Friendly Tagline -->
+  <section class="container position-relative z-1 my-auto py-4" style="max-width: 448px;">
+    <div class="row">
+      <div class="col-12 d-flex flex-column align-items-center text-center gap-3">
+        <div class="p-2 rounded-card d-flex align-items-center justify-content-center mr-splash-float">
+          <img
+            id="splash-logo-img"
+            src=""
+            alt="Mr.Brain logo featuring a smiling pink brain with round glasses on a blue cloud, colourful ABC letters above, and Mr.Brain on a purple badge below"
+            class="mr-splash-logo rounded-card"
+          />
+        </div>
+
+        <div class="d-flex flex-column align-items-center gap-1">
+          <h1 class="font-display mr-splash-tagline text-primary mb-0">Learn. Play. Grow.</h1>
+          <p class="text-on-surface-variant small mb-0">Fun quizzes for curious minds aged 5 to 12</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Bootstrap Rounded Loading Bar in Purple & Yellow -->
+  <footer class="container position-relative z-1 pb-3" style="max-width: 448px;">
+    <div class="row">
+      <div class="col-12 d-flex flex-column align-items-center gap-2">
+        <div class="mr-splash-progress-wrap shadow-sm">
+          <div
+            class="progress"
+            role="progressbar"
+            aria-label="Loading Mr.Brain"
+            aria-valuenow="68"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div
+              id="splash-progress-bar"
+              class="progress-bar d-flex flex-row align-items-center justify-content-end"
+            >
+              <span class="mr-splash-progress-tip d-block"></span>
+            </div>
+          </div>
+        </div>
+        <span class="small fw-semibold text-on-surface-variant">Getting your quizzes ready...</span>
+      </div>
+    </div>
+  </footer>
+</main>

@@ -1,0 +1,117 @@
+<div class="position-relative w-100 overflow-hidden bg-soft-white px-3 pt-3 pb-4">
+  <!-- CSS-only Confetti & Star Accents (from /design/quiz_result/code.html) -->
+  <div class="mr-confetti-layer" aria-hidden="true">
+    <span class="mr-confetti-piece"></span>
+    <span class="mr-confetti-piece"></span>
+    <span class="mr-confetti-piece"></span>
+    <span class="mr-confetti-piece"></span>
+    <span class="mr-confetti-piece"></span>
+    <span class="mr-confetti-piece"></span>
+    <span class="mr-confetti-piece"></span>
+  </div>
+
+  <div class="container mr-quiz-shell position-relative z-1 px-0">
+    <!-- Category Header Badge -->
+    <header class="d-flex justify-content-center mb-3">
+      <span
+        id="result-badge"
+        class="badge rounded-pill bg-primary-container d-inline-flex align-items-center gap-1 px-3 py-2 fw-semibold"
+      >
+        <span class="material-symbols-outlined filled text-primary" style="font-size: 18px;" aria-hidden="true">emoji_events</span>
+        <span id="result-badge-text">Quiz Complete</span>
+      </span>
+    </header>
+
+    <!-- Centre Celebration Card -->
+    <section class="mb-3">
+      <article class="card rounded-card border border-outline-variant shadow-lg">
+        <div class="card-body p-4 d-flex flex-column align-items-center text-center gap-3">
+          <img
+            id="result-mascot-img"
+            src=""
+            alt="Smiling pink brain mascot cheering with confetti and yellow stars"
+            class="mr-result-mascot rounded-card"
+          />
+
+          <!-- Large Circular Score Badge -->
+          <div class="mr-result-score-circle rounded-circle shadow d-flex flex-column align-items-center justify-content-center">
+            <span id="result-score" class="font-display fw-bold lh-1" style="font-size: 30px;">0 / 10</span>
+            <span class="small fw-semibold text-warning">Score</span>
+          </div>
+
+          <!-- Three Gold Stars -->
+          <div id="result-stars" class="d-flex align-items-center justify-content-center gap-2" aria-label="0 gold stars earned">
+            <span class="material-symbols-outlined mr-star-empty" style="font-size: 32px;" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined mr-star-empty" style="font-size: 32px;" aria-hidden="true">star</span>
+            <span class="material-symbols-outlined mr-star-empty" style="font-size: 32px;" aria-hidden="true">star</span>
+          </div>
+
+          <!-- Celebration Heading -->
+          <div>
+            <h1 id="result-heading" class="font-headline fw-bold text-primary mb-1" style="font-size: 28px; line-height: 34px;">
+              Great job!
+            </h1>
+            <p id="result-subtitle" class="small text-on-surface-variant mb-0">
+              You completed the quiz!
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Three Stat Cards: Correct (green), Wrong (red), Time (blue) -->
+    <section class="row g-2 mb-3" aria-label="Quiz summary stats">
+      <div class="col-4">
+        <article class="card h-100 rounded-card bg-success-container border-2 border-success shadow-sm text-center p-2">
+          <span class="material-symbols-outlined filled text-success mx-auto" style="font-size: 22px;" aria-hidden="true">check_circle</span>
+          <span id="result-correct-count" class="font-headline fw-bold fs-4 lh-sm">0</span>
+          <span class="small fw-semibold">Correct</span>
+        </article>
+      </div>
+
+      <div class="col-4">
+        <article class="card h-100 rounded-card bg-error-container border-2 border-danger shadow-sm text-center p-2">
+          <span class="material-symbols-outlined filled text-danger mx-auto" style="font-size: 22px;" aria-hidden="true">cancel</span>
+          <span id="result-wrong-count" class="font-headline fw-bold fs-4 lh-sm">0</span>
+          <span class="small fw-semibold">Wrong</span>
+        </article>
+      </div>
+
+      <div class="col-4">
+        <article class="card h-100 rounded-card bg-secondary-container border-2 border-secondary shadow-sm text-center p-2">
+          <span class="material-symbols-outlined filled text-secondary mx-auto" style="font-size: 22px;" aria-hidden="true">schedule</span>
+          <span id="result-time-taken" class="font-headline fw-bold fs-5 lh-sm py-1">00:00</span>
+          <span class="small fw-semibold">Time</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Action Buttons: Play Again, Back to Home, Review answers -->
+    <section class="d-grid gap-2">
+      <button
+        id="result-play-again-btn"
+        type="button"
+        class="btn btn-primary mr-touch-target rounded-control fw-semibold shadow-sm"
+      >
+        Play Again
+      </button>
+
+      <a
+        href="#home"
+        class="btn btn-outline-primary mr-touch-target rounded-control fw-semibold d-inline-flex align-items-center justify-content-center"
+      >
+        Back to Home
+      </a>
+
+      <div class="text-center">
+        <button
+          id="result-review-btn"
+          type="button"
+          class="btn btn-link fw-semibold text-primary text-decoration-none mr-touch-target"
+        >
+          Review answers
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

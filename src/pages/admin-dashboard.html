@@ -1,0 +1,130 @@
+<div class="container-fluid py-3 px-3 px-lg-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Overall Dashboard</h1>
+      <p class="text-muted small mb-0">Live overview of Mr.Brain learners, quizzes, and downloads</p>
+    </div>
+    <button id="admin-dash-refresh" type="button" class="btn btn-outline-primary rounded-pill px-3 d-inline-flex align-items-center gap-1">
+      <span class="material-symbols-outlined fs-6" aria-hidden="true">refresh</span>
+      <span>Refresh</span>
+    </button>
+  </div>
+
+  <!-- 4 Stat Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(106, 27, 154, 0.12); color: #6A1B9A;">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <div class="text-muted small fw-semibold">Total Users</div>
+            <div id="stat-total-users" class="fs-4 fw-bold placeholder-glow">
+              <span class="placeholder col-5 rounded"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(30, 167, 253, 0.14); color: #1EA7FD;">
+            <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <div class="text-muted small fw-semibold">Quizzes Taken</div>
+            <div id="stat-quizzes-taken" class="fs-4 fw-bold placeholder-glow">
+              <span class="placeholder col-5 rounded"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(61, 181, 74, 0.14); color: #3DB54A;">
+            <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <div class="text-muted small fw-semibold">Active Users (7d)</div>
+            <div id="stat-active-users" class="fs-4 fw-bold placeholder-glow">
+              <span class="placeholder col-5 rounded"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex align-items-center gap-3">
+          <div class="rounded-4 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(255, 143, 184, 0.18); color: #FF8FB8;">
+            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+          </div>
+          <div class="min-w-0 flex-grow-1">
+            <div class="text-muted small fw-semibold">Total Downloads</div>
+            <div id="stat-total-downloads" class="fs-4 fw-bold placeholder-glow">
+              <span class="placeholder col-5 rounded"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-lg-8">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h6 fw-bold mb-0">Quizzes Taken (Last 30 Days)</h2>
+            <span class="badge rounded-pill text-bg-light">Daily</span>
+          </div>
+          <div style="height: 260px; position: relative;">
+            <canvas id="quizzes-line-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body d-flex flex-column">
+          <h2 class="h6 fw-bold mb-3">Downloads by Platform</h2>
+          <div id="downloads-chart-wrap" class="flex-grow-1 d-flex align-items-center justify-content-center" style="min-height: 220px; position: relative;">
+            <canvas id="downloads-donut-chart"></canvas>
+          </div>
+          <div id="downloads-empty" class="text-center text-muted small py-4 d-none">
+            No download events recorded yet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body">
+      <h2 class="h6 fw-bold mb-3">Recent Activity</h2>
+      <ul id="recent-activity-list" class="list-group list-group-flush">
+        <li class="list-group-item px-0 placeholder-glow">
+          <span class="placeholder col-6 rounded"></span>
+          <span class="placeholder col-4 rounded d-block mt-1"></span>
+        </li>
+        <li class="list-group-item px-0 placeholder-glow">
+          <span class="placeholder col-5 rounded"></span>
+          <span class="placeholder col-3 rounded d-block mt-1"></span>
+        </li>
+      </ul>
+      <div id="recent-activity-empty" class="text-center text-muted small py-4 d-none">
+        No recent sign-ups or quiz completions yet.
+      </div>
+    </div>
+  </div>
+</div>

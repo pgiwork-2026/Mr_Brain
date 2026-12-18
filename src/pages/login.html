@@ -1,0 +1,147 @@
+<main class="position-relative min-vh-100 d-flex flex-column justify-content-center px-3 py-4 overflow-hidden bg-soft-white">
+  <!-- Subtle Sparkle & Star Accents (from /design/login_screen/code.html) -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 pe-none user-select-none" aria-hidden="true">
+    <span class="material-symbols-outlined filled text-warning position-absolute" style="top: 24px; left: 20px; font-size: 24px; opacity: 0.85;">auto_awesome</span>
+    <span class="material-symbols-outlined filled text-pink position-absolute" style="top: 56px; right: 24px; font-size: 20px; opacity: 0.8;">star</span>
+    <span class="material-symbols-outlined filled text-sky-blue position-absolute" style="bottom: 40px; left: 24px; font-size: 20px; opacity: 0.75;">star</span>
+    <span class="material-symbols-outlined filled text-warning position-absolute" style="bottom: 32px; right: 20px; font-size: 24px; opacity: 0.85;">auto_awesome</span>
+  </div>
+
+  <div class="container mr-login-shell position-relative z-1 px-0">
+    <!-- Small Mr.Brain Logo & Welcome Heading -->
+    <header class="text-center mb-3">
+      <div class="d-inline-flex align-items-center justify-content-center p-1">
+        <img
+          id="login-logo-img"
+          src=""
+          alt="Mr.Brain logo — smiling pink brain with round glasses on a blue cloud"
+          width="96"
+          height="96"
+          class="rounded-card object-fit-contain"
+        />
+      </div>
+      <h1 class="font-headline fw-bold text-primary mb-1" style="font-size: 32px; line-height: 38px;">Welcome Back!</h1>
+      <p class="text-on-surface-variant small mb-0">Sign in to start your next quiz adventure</p>
+    </header>
+
+    <!-- Bootstrap Segmented Toggle: Public User vs Admin -->
+    <div role="tablist" aria-label="Account type" class="mr-segmented-toggle row g-1 mx-0 mb-3 shadow-sm">
+      <div class="col-6">
+        <button
+          id="tab-public"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="mr-segmented-toggle__btn w-100 d-flex align-items-center justify-content-center gap-2 is-active"
+        >
+          <span class="material-symbols-outlined filled" aria-hidden="true" style="font-size: 18px;">face</span>
+          <span>Public User</span>
+        </button>
+      </div>
+      <div class="col-6">
+        <button
+          id="tab-admin"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="mr-segmented-toggle__btn w-100 d-flex align-items-center justify-content-center gap-2"
+        >
+          <span class="material-symbols-outlined filled" aria-hidden="true" style="font-size: 18px;">admin_panel_settings</span>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Card (20px rounded corners, soft shadow) -->
+    <div class="card rounded-card border border-outline-variant shadow-lg">
+      <div class="card-body p-4">
+        <form id="login-form" class="needs-validation d-flex flex-column gap-3" novalidate>
+          <!-- User ID / Email Input -->
+          <div>
+            <label for="user-id-input" class="form-label fw-semibold small mb-1">User ID / Email</label>
+            <div class="mr-input-icon-wrap">
+              <span class="material-symbols-outlined mr-input-icon-left" aria-hidden="true">person</span>
+              <input
+                id="user-id-input"
+                name="email"
+                type="email"
+                autocomplete="username"
+                placeholder="Username or email"
+                class="form-control rounded-control"
+                required
+              />
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+          </div>
+
+          <!-- Password Input with Show / Hide Eye Button -->
+          <div>
+            <label for="password-input" class="form-label fw-semibold small mb-1">Password</label>
+            <div class="mr-input-icon-wrap">
+              <span class="material-symbols-outlined mr-input-icon-left" aria-hidden="true">lock</span>
+              <input
+                id="password-input"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                class="form-control rounded-control mr-password-control"
+                required
+              />
+              <button
+                id="toggle-password"
+                type="button"
+                aria-label="Show password"
+                class="btn btn-link p-0 mr-input-pw-toggle d-flex align-items-center justify-content-center text-decoration-none"
+              >
+                <span id="eye-icon" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+              </button>
+              <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+          </div>
+
+          <!-- Remember me & Forgot password? -->
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <div class="form-check d-flex align-items-center gap-2 mb-0" style="min-height: 44px;">
+              <input id="remember-me" type="checkbox" class="form-check-input mt-0" />
+              <label for="remember-me" class="form-check-label text-on-surface-variant small">Remember me</label>
+            </div>
+            <a
+              id="forgot-password-link"
+              href="#forgot-password"
+              class="small fw-semibold text-primary text-decoration-none d-inline-flex align-items-center"
+              style="min-height: 44px;"
+            >
+              Forgot password?
+            </a>
+          </div>
+
+          <!-- Red Bootstrap Error Alert -->
+          <div
+            id="login-error-alert"
+            role="alert"
+            class="alert alert-danger mr-login-error-alert d-none align-items-center gap-2 rounded-control mb-0 py-2 px-3"
+          >
+            <span class="material-symbols-outlined filled text-danger flex-shrink-0" aria-hidden="true">error</span>
+            <span id="login-error-text" class="small fw-semibold">Wrong ID or password. Please try again.</span>
+          </div>
+
+          <!-- Large Rounded Purple Login Button with Loading Spinner -->
+          <button
+            id="login-submit-btn"
+            type="submit"
+            class="btn btn-primary w-100 mr-touch-target rounded-control fw-semibold shadow-sm d-flex align-items-center justify-content-center gap-2"
+          >
+            <span id="login-spinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span id="login-btn-label">Login</span>
+          </button>
+
+          <div class="text-center small text-on-surface-variant">
+            Don't have an account?
+            <a id="register-link" href="#register" class="fw-semibold text-primary text-decoration-none">Register</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
